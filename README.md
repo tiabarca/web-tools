@@ -9,7 +9,7 @@ Web de herramientas en PHP y MySQL, sin framework. Primera herramienta: amigo in
 4. Sube la carpeta al alojamiento, en la raíz o en una subcarpeta. Las tablas se crean en la primera visita al amigo invisible que use la base de datos.
 5. Sírvela con https: los enlaces llevan la clave de cada resultado.
 
-En Apache, `inc/.htaccess` cierra esa carpeta. En nginx añade `location ~ /inc/ { deny all; }`.
+En Apache, `inc/.htaccess` cierra esa carpeta y el `.htaccess` de la raíz oculta `.git` y el README (hace falta `AllowOverride All` o, al menos, `FileInfo AuthConfig`). En nginx añade `location ~ /inc/ { deny all; }`, `location ~ /\.(?!well-known/) { deny all; }` y `location ~ /README\.md$ { deny all; }`.
 
 ## Añadir otra herramienta
 Crea una carpeta con su `index.php`, carga `../inc/base.php`, pinta con `page()` y añade su bloque en `index.php`.
