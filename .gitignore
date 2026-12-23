@@ -1,0 +1,14 @@
+# Credenciales de la base de datos: nunca al repositorio
+inc/config.php
+.env
+
+# Registros y temporales
+*.log
+*.tmp
+
+# Editor y sistema
+.vscode/
+.idea/
+.claude/
+.DS_Store
+Thumbs.db
